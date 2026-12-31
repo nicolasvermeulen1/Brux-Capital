@@ -1,4 +1,5 @@
 import { calm } from './utils.js';
+import { t } from './i18n.js';
 
 let GA_ID = 'G-V63X13K7FJ';
 let CONSENT_KEY = 'brux_consent';
@@ -51,39 +52,39 @@ panel.className = 'cookies';
 panel.setAttribute('role', 'dialog');
 panel.setAttribute('aria-labelledby', 'cookies-title');
 panel.innerHTML = `
-  <h2 id="cookies-title">Your cookie choice</h2>
-  <p>We would like to use Google Analytics to see which pages are visited. It stays off unless you turn it on.</p>
+  <h2 id="cookies-title">${t('cookieTitle')}</h2>
+  <p>${t('cookieText')}</p>
   <div class="cookie-row">
-    <div class="cookie-top"><span>Your choice</span><span>Always on</span></div>
+    <div class="cookie-top"><span>${t('yourChoice')}</span><span>${t('alwaysOn')}</span></div>
     <details>
-      <summary>What is stored</summary>
+      <summary>${t('stored')}</summary>
       <dl>
-        <dt>Name</dt><dd>brux_consent</dd>
-        <dt>Provider</dt><dd>This website</dd>
-        <dt>Purpose</dt><dd>Remembers your cookie choice</dd>
-        <dt>Lasts</dt><dd>6 months</dd>
+        <dt>${t('name')}</dt><dd>brux_consent</dd>
+        <dt>${t('provider')}</dt><dd>${t('thisSite')}</dd>
+        <dt>${t('purpose')}</dt><dd>${t('remembers')}</dd>
+        <dt>${t('lasts')}</dt><dd>${t('months')}</dd>
       </dl>
     </details>
   </div>
   <div class="cookie-row">
     <div class="cookie-top">
-      <label for="analytics">Analytics</label>
+      <label for="analytics">${t('analytics')}</label>
       <span class="switch"><input type="checkbox" role="switch" id="analytics"><span></span></span>
     </div>
     <details>
-      <summary>What is stored</summary>
+      <summary>${t('stored')}</summary>
       <dl>
-        <dt>Names</dt><dd>_ga and _ga_[ID]</dd>
-        <dt>Provider</dt><dd>Google Analytics</dd>
-        <dt>Purpose</dt><dd>Tells visitors apart and counts visits</dd>
-        <dt>Lasts</dt><dd>2 years</dd>
+        <dt>${t('names')}</dt><dd>${t('both')}</dd>
+        <dt>${t('provider')}</dt><dd>Google Analytics</dd>
+        <dt>${t('purpose')}</dt><dd>${t('counts')}</dd>
+        <dt>${t('lasts')}</dt><dd>${t('years')}</dd>
       </dl>
     </details>
   </div>
   <div class="cookie-actions">
-    <button type="button" class="solid" data-choice="no">Reject</button>
-    <button type="button" class="solid" data-choice="yes">Accept</button>
-    <button type="button" data-choice="save">Save my choice</button>
+    <button type="button" class="solid" data-choice="no">${t('reject')}</button>
+    <button type="button" class="solid" data-choice="yes">${t('accept')}</button>
+    <button type="button" data-choice="save">${t('save')}</button>
   </div>`;
 let policy = document.querySelector('.footer-end a').cloneNode(true);
 policy.removeAttribute('aria-current');

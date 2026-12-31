@@ -1,4 +1,5 @@
 import { all, between, calm } from './utils.js';
+import { lang } from './i18n.js';
 
 function splitWords(el, make) {
   let count = 0;
@@ -46,19 +47,21 @@ let counters = all('[data-count]');
 
 export function countUp(el) {
   let full = el.textContent;
-  let match = full.match(/[\d.,]+/);
+  let match = full.match(/\d(?:[\d.,\s]*\d)?/);
   if (calm || !match || el.dataset.counted) return;
   el.dataset.counted = true;
   let raw = match[0];
-  let target = parseFloat(raw.replace(/,/g, ''));
-  let decimals = (raw.split('.')[1] || '').length;
+  let point = lang === 'fr' ? ',' : '.';
+  let [whole, part = ''] = raw.split(point);
+  let target = parseFloat(whole.replace(/\D/g, '') + '.' + part);
+  let locale = { minimumFractionDigits: part.length, maximumFractionDigits: part.length };
   let start = null;
   el.style.minHeight = el.offsetHeight + 'px';
   requestAnimationFrame(function step(now) {
     if (start === null) start = now;
     let t = between((now - start) / 1300, 0, 1);
     let value = target * (1 - Math.pow(1 - t, 3));
-    let text = decimals ? value.toFixed(decimals) : Math.round(value).toLocaleString('en-GB');
+    let text = value.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB', locale);
     el.textContent = t < 1 ? full.replace(raw, text) : full;
     if (t < 1) requestAnimationFrame(step);
   });

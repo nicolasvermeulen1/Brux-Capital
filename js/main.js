@@ -3,11 +3,7 @@ import { drift } from './reveal.js';
 import { moveSections } from './sections.js';
 import { moveFooter } from './footer.js';
 import { openHero } from './hero.js';
-import './film.js';
-import './tabs.js';
-import './impact.js';
-import './investments.js';
-import './buttons.js';
+import './components.js';
 import './form.js';
 import './cookies.js';
 
